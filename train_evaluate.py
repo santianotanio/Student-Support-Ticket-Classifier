@@ -41,7 +41,6 @@ for name, model in models.items():
     f1 = f1_score(y_test, pred, average="macro")
     results[name] = (acc, f1, pred)
 
-    print("=" * 60)
     print(name)
     print(f"Accuracy : {acc:.4f}")
     print(f"Macro F1 : {f1:.4f}")
@@ -57,7 +56,6 @@ for name, model in models.items():
     plt.savefig("confusion_" + name.split()[0].lower() + ".png")
     plt.close()
 
-print("=" * 60)
 print("MODEL COMPARISON")
 comparison = pd.DataFrame(
     {name: {"Accuracy": r[0], "Macro F1": r[1]} for name, r in results.items()}
