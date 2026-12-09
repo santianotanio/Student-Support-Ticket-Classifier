@@ -11,8 +11,31 @@ pip install -r requirements.txt
 python generate_data.py      # creates data/tickets.csv (450 examples)
 python train_evaluate.py     # trains, evaluates, saves model.pkl + confusion matrix images
 python predict.py            # runs test cases, then lets you type your own tickets
-streamlit run app.py         # web app (opens in the browser)
+streamlit run app.py         # web app (opens in the browser, same as the live demo)
 ```
+
+## Live Demo
+**Try it here: https://student-support-ticket-classifier.streamlit.app/**
+
+Type a student complaint or query and the app returns the predicted category,
+the confidence, and a bar chart of the probability for each category.
+If the confidence is below 0.60, it shows a **MANUAL REVIEW** warning.
+(The app may take a few seconds to wake up if it has been idle.)
+
+Example outputs (threshold 0.60):
+
+| Ticket | Output | Confidence |
+|---|---|---|
+| the fan in my hostel room is not working | hostel | 0.81 |
+| my internal marks for physics are not updated | academics | 0.88 |
+| the laptop in the lab keeps crashing | technical support | 0.79 |
+| I need a fee receipt urgently | administration | 0.82 |
+| I have a problem | MANUAL REVIEW | 0.36 |
+| please help me | MANUAL REVIEW | 0.29 |
+| what is the capital of France | MANUAL REVIEW | 0.44 |
+| asdfgh qwerty | MANUAL REVIEW | 0.26 |
+
+![App screenshot](app_screenshot.png)
 
 ## Files
 | File | Purpose |
@@ -81,5 +104,5 @@ are also sent to review, which is the safe direction to be wrong in.
 
 ## Acknowledgements
 Libraries: pandas, scikit-learn, matplotlib, joblib, streamlit (all open source). No pretrained model
-and no external LLM API is used. Code for streamlit app.py was written with help from an AI assistant (Claude by
+and no external LLM API is used. Code for streamlit (app.py) was written with help from an AI assistant (Claude by
 Anthropic) and reviewed and understood by the author.
