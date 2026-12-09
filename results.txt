@@ -1,0 +1,78 @@
+Train size: 360   Test size: 90
+
+============================================================
+Naive Bayes (baseline)
+Accuracy : 0.9778
+Macro F1 : 0.9775
+
+Confusion matrix (rows = true, columns = predicted):
+['academics', 'administration', 'hostel', 'technical support']
+[[23  0  0  0]
+ [ 0 21  0  1]
+ [ 0  1 21  0]
+ [ 0  0  0 23]]
+
+Classification report:
+                   precision    recall  f1-score   support
+
+        academics       1.00      1.00      1.00        23
+   administration       0.95      0.95      0.95        22
+           hostel       1.00      0.95      0.98        22
+technical support       0.96      1.00      0.98        23
+
+         accuracy                           0.98        90
+        macro avg       0.98      0.98      0.98        90
+     weighted avg       0.98      0.98      0.98        90
+
+============================================================
+Logistic Regression
+Accuracy : 0.9667
+Macro F1 : 0.9663
+
+Confusion matrix (rows = true, columns = predicted):
+['academics', 'administration', 'hostel', 'technical support']
+[[23  0  0  0]
+ [ 0 20  0  2]
+ [ 0  1 21  0]
+ [ 0  0  0 23]]
+
+Classification report:
+                   precision    recall  f1-score   support
+
+        academics       1.00      1.00      1.00        23
+   administration       0.95      0.91      0.93        22
+           hostel       1.00      0.95      0.98        22
+technical support       0.92      1.00      0.96        23
+
+         accuracy                           0.97        90
+        macro avg       0.97      0.97      0.97        90
+     weighted avg       0.97      0.97      0.97        90
+
+============================================================
+MODEL COMPARISON
+                        Accuracy  Macro F1
+Naive Bayes (baseline)    0.9778    0.9775
+Logistic Regression       0.9667    0.9663
+
+Best model: Naive Bayes (baseline)
+
+Incorrect predictions of Naive Bayes (baseline) (2):
+                                               text           true         predicted
+the gate closes too early, please extend the timing         hostel    administration
+             need a letter for bank account opening administration technical support
+
+Incorrect predictions of Logistic Regression (3):
+                                                       text           true         predicted
+        the gate closes too early, please extend the timing         hostel    administration
+I want to withdraw from the university, what is the process administration technical support
+                     need a letter for bank account opening administration technical support
+
+THRESHOLD STUDY (best model, test set)
+threshold | sent to manual review | accuracy on the rest
+   0.3    |          1.1%         |       0.989
+   0.4    |          2.2%         |       0.989
+   0.5    |          3.3%         |       0.989
+   0.6    |          4.4%         |       1.000
+   0.7    |         14.4%         |       1.000
+
+Saved best model to model.pkl
